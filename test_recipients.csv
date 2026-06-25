@@ -1,0 +1,6 @@
+email,name,city
+recipient1@gmail.com,Alice,New York
+recipient-bounce@yahoo.com,Bob,San Francisco
+recipient-fail@gmail.com,Charlie,Boston
+recipient2@gmail.com,Diana,Chicago
+recipient3@gmail.com,Ethan,Los Angeles

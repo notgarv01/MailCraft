@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "5000:5000"
+    # Load secrets securely from local .env file (not committed to git)
+    env_file:
+      - ./backend/.env
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # In production, replace these with your actual deployed backend URLs
+        - VITE_BACKEND_URL=http://localhost:5000
+        - VITE_WS_URL=ws://localhost:5000
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
