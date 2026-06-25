@@ -143,8 +143,16 @@ function App() {
   const refreshCampaigns = async () => {
     try {
       const res = await fetch(`${backendUrl}/api/campaigns`);
+      if (!res.ok) {
+        console.error('Campaigns fetch failed:', res.statusText);
+        return;
+      }
       const data = await res.json();
-      setCampaigns(data);
+      if (Array.isArray(data)) {
+        setCampaigns(data);
+      } else {
+        console.error('Expected campaigns array, got:', data);
+      }
     } catch (err) {
       console.error('Error fetching campaigns:', err);
     }
@@ -153,6 +161,10 @@ function App() {
   const refreshAnalytics = async () => {
     try {
       const res = await fetch(`${backendUrl}/api/analytics`);
+      if (!res.ok) {
+        console.error('Analytics fetch failed:', res.statusText);
+        return;
+      }
       const data = await res.json();
       setMetrics(prev => ({
         ...prev,
