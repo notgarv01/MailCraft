@@ -35,3 +35,6 @@ build/
 # System files
 .DS_Store
 Thumbs.db
+
+# Docker Deployment Files
+docker-compose.yml
